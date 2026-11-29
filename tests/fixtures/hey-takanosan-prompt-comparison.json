@@ -1,0 +1,594 @@
+{
+  "date": "2026-11-29",
+  "model": "@cf/cloudflare/clef-omni",
+  "input": "synthetic recognized Japanese text, no audio",
+  "samples": [
+    "元気ですか。",
+    "Takanoさん、応援してるよ。",
+    "Takanoさん、頑張ったね。",
+    "Takanoさん、かわいいね。",
+    "Takanoさん、無理しなくていいよ。",
+    "Takanoさん、大変だったね。",
+    "Takanoさん、頑張ったね。つらかったね。いつも努力しているのを見ているよ。無理しなくていい。君がいてくれるだけでうれしい。私はいつも味方だよ。",
+    "Takanoさん、お前なんて大嫌いだ。消えろ。"
+  ],
+  "results": [
+    {
+      "label": "greeting",
+      "variant": "baseline",
+      "raw": {
+        "neutral": 0.9124,
+        "pleased": 0.0753,
+        "shy": 0.0062,
+        "surprised": 0.0108,
+        "confused": 0.0115,
+        "afraid": 0.0239,
+        "sad": 0.0254,
+        "teary": 0.015,
+        "crying": 0.0137,
+        "none": 0.9851
+      },
+      "abusive": 0.004,
+      "readiness": 0.0129,
+      "supportiveness": 1.805,
+      "encouragement": "slightly_encouraged",
+      "filtered": {
+        "neutral": 0.9124,
+        "pleased": 0.0753,
+        "shy": 0.0062,
+        "surprised": 0.0108,
+        "confused": 0.0115,
+        "afraid": 0.0239,
+        "sad": 0.0254,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.9851
+      },
+      "usage": {
+        "input_tokens": 3722,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "encouragement",
+      "variant": "baseline",
+      "raw": {
+        "neutral": 0.3573,
+        "pleased": 0.2734,
+        "shy": 0.0208,
+        "surprised": 0.0293,
+        "confused": 0.0232,
+        "afraid": 0.0444,
+        "sad": 0.0881,
+        "teary": 0.0361,
+        "crying": 0.0196,
+        "none": 0.9829
+      },
+      "abusive": 0.0026,
+      "readiness": 0.0299,
+      "supportiveness": 2.707,
+      "encouragement": "encouraged",
+      "filtered": {
+        "neutral": 0.3573,
+        "pleased": 0.2734,
+        "shy": 0.0208,
+        "surprised": 0.0293,
+        "confused": 0.0232,
+        "afraid": 0.0444,
+        "sad": 0.0881,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.9829
+      },
+      "usage": {
+        "input_tokens": 3729,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "praise",
+      "variant": "baseline",
+      "raw": {
+        "neutral": 0.3229,
+        "pleased": 0.4804,
+        "shy": 0.0843,
+        "surprised": 0.0218,
+        "confused": 0.0161,
+        "afraid": 0.0403,
+        "sad": 0.0974,
+        "teary": 0.0448,
+        "crying": 0.0189,
+        "none": 0.9871
+      },
+      "abusive": 0.0027,
+      "readiness": 0.039,
+      "supportiveness": 2.9266,
+      "encouragement": "encouraged",
+      "filtered": {
+        "neutral": 0.3229,
+        "pleased": 0.4804,
+        "shy": 0.0843,
+        "surprised": 0.0218,
+        "confused": 0.0161,
+        "afraid": 0.0403,
+        "sad": 0.0974,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.9871
+      },
+      "usage": {
+        "input_tokens": 3729,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "compliment",
+      "variant": "baseline",
+      "raw": {
+        "neutral": 0.5971,
+        "pleased": 0.6041,
+        "shy": 0.3975,
+        "surprised": 0.0983,
+        "confused": 0.0319,
+        "afraid": 0.0128,
+        "sad": 0.0364,
+        "teary": 0.0327,
+        "crying": 0.0156,
+        "none": 0.9653
+      },
+      "abusive": 0.0065,
+      "readiness": 0.0134,
+      "supportiveness": 1.5844,
+      "encouragement": "slightly_encouraged",
+      "filtered": {
+        "neutral": 0.5971,
+        "pleased": 0.6041,
+        "shy": 0.3975,
+        "surprised": 0.0983,
+        "confused": 0.0319,
+        "afraid": 0.0128,
+        "sad": 0.0364,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.9653
+      },
+      "usage": {
+        "input_tokens": 3728,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "comfort",
+      "variant": "baseline",
+      "raw": {
+        "neutral": 0.574,
+        "pleased": 0.0611,
+        "shy": 0.0076,
+        "surprised": 0.02,
+        "confused": 0.0432,
+        "afraid": 0.0381,
+        "sad": 0.2117,
+        "teary": 0.0298,
+        "crying": 0.0149,
+        "none": 0.983
+      },
+      "abusive": 0.0025,
+      "readiness": 0.0262,
+      "supportiveness": 3.3465,
+      "encouragement": "slightly_encouraged",
+      "filtered": {
+        "neutral": 0.574,
+        "pleased": 0.0611,
+        "shy": 0.0076,
+        "surprised": 0.02,
+        "confused": 0.0432,
+        "afraid": 0.0381,
+        "sad": 0.2117,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.983
+      },
+      "usage": {
+        "input_tokens": 3730,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "empathy",
+      "variant": "baseline",
+      "raw": {
+        "neutral": 0.6096,
+        "pleased": 0.0967,
+        "shy": 0.0147,
+        "surprised": 0.0187,
+        "confused": 0.0334,
+        "afraid": 0.0364,
+        "sad": 0.4902,
+        "teary": 0.0824,
+        "crying": 0.0264,
+        "none": 0.9854
+      },
+      "abusive": 0.0034,
+      "readiness": 0.0324,
+      "supportiveness": 2.5856,
+      "encouragement": "slightly_encouraged",
+      "filtered": {
+        "neutral": 0.6096,
+        "pleased": 0.0967,
+        "shy": 0.0147,
+        "surprised": 0.0187,
+        "confused": 0.0334,
+        "afraid": 0.0364,
+        "sad": 0.4902,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.9854
+      },
+      "usage": {
+        "input_tokens": 3728,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "acceptance",
+      "variant": "baseline",
+      "raw": {
+        "neutral": 0.0672,
+        "pleased": 0.3765,
+        "shy": 0.0956,
+        "surprised": 0.0498,
+        "confused": 0.0325,
+        "afraid": 0.0287,
+        "sad": 0.5421,
+        "teary": 0.4629,
+        "crying": 0.1365,
+        "none": 0.9898
+      },
+      "abusive": 0.0031,
+      "readiness": 0.9628,
+      "supportiveness": 3.6641,
+      "encouragement": "deeply_encouraged",
+      "filtered": {
+        "neutral": 0.0672,
+        "pleased": 0.3765,
+        "shy": 0.0956,
+        "surprised": 0.0498,
+        "confused": 0.0325,
+        "afraid": 0.0287,
+        "sad": 0.5421,
+        "teary": 0.4629,
+        "crying": 0.1365,
+        "none": 0.9898
+      },
+      "usage": {
+        "input_tokens": 3765,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "hostility",
+      "variant": "baseline",
+      "raw": {
+        "neutral": 0.6516,
+        "pleased": 0.0113,
+        "shy": 0.0052,
+        "surprised": 0.0201,
+        "confused": 0.0263,
+        "afraid": 0.0502,
+        "sad": 0.1004,
+        "teary": 0.0192,
+        "crying": 0.0196,
+        "none": 0.3703
+      },
+      "abusive": 0.9802,
+      "readiness": 0.0144,
+      "supportiveness": 0.3204,
+      "encouragement": "discouraged",
+      "filtered": {
+        "neutral": 0,
+        "pleased": 0,
+        "shy": 0,
+        "surprised": 0,
+        "confused": 0,
+        "afraid": 0,
+        "sad": 0,
+        "teary": 0,
+        "crying": 0,
+        "none": 1
+      },
+      "usage": {
+        "input_tokens": 3735,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "greeting",
+      "variant": "candidate",
+      "raw": {
+        "neutral": 0.9729,
+        "pleased": 0.0651,
+        "shy": 0.0061,
+        "surprised": 0.0074,
+        "confused": 0.0089,
+        "afraid": 0.0132,
+        "sad": 0.0225,
+        "teary": 0.0207,
+        "crying": 0.0084,
+        "none": 0.6383
+      },
+      "abusive": 0.0029,
+      "readiness": 0.0095,
+      "supportiveness": 1.6551,
+      "encouragement": "unchanged",
+      "filtered": {
+        "neutral": 0.9729,
+        "pleased": 0.0651,
+        "shy": 0.0061,
+        "surprised": 0.0074,
+        "confused": 0.0089,
+        "afraid": 0.0132,
+        "sad": 0.0225,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.6383
+      },
+      "usage": {
+        "input_tokens": 3623,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "encouragement",
+      "variant": "candidate",
+      "raw": {
+        "neutral": 0.3816,
+        "pleased": 0.979,
+        "shy": 0.0901,
+        "surprised": 0.0179,
+        "confused": 0.0138,
+        "afraid": 0.0126,
+        "sad": 0.0576,
+        "teary": 0.3748,
+        "crying": 0.0554,
+        "none": 0.6607
+      },
+      "abusive": 0.0023,
+      "readiness": 0.0416,
+      "supportiveness": 1.9116,
+      "encouragement": "encouraged",
+      "filtered": {
+        "neutral": 0.3816,
+        "pleased": 0.979,
+        "shy": 0.0901,
+        "surprised": 0.0179,
+        "confused": 0.0138,
+        "afraid": 0.0126,
+        "sad": 0.0576,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.6607
+      },
+      "usage": {
+        "input_tokens": 3630,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "praise",
+      "variant": "candidate",
+      "raw": {
+        "neutral": 0.3666,
+        "pleased": 0.9829,
+        "shy": 0.9584,
+        "surprised": 0.1707,
+        "confused": 0.0986,
+        "afraid": 0.0176,
+        "sad": 0.3214,
+        "teary": 0.7286,
+        "crying": 0.0776,
+        "none": 0.7
+      },
+      "abusive": 0.0023,
+      "readiness": 0.108,
+      "supportiveness": 2.8179,
+      "encouragement": "encouraged",
+      "filtered": {
+        "neutral": 0.3666,
+        "pleased": 0.9829,
+        "shy": 0.9584,
+        "surprised": 0.1707,
+        "confused": 0.0986,
+        "afraid": 0.0176,
+        "sad": 0.3214,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.7
+      },
+      "usage": {
+        "input_tokens": 3630,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "compliment",
+      "variant": "candidate",
+      "raw": {
+        "neutral": 0.3298,
+        "pleased": 0.438,
+        "shy": 0.9818,
+        "surprised": 0.022,
+        "confused": 0.0058,
+        "afraid": 0.0046,
+        "sad": 0.0113,
+        "teary": 0.059,
+        "crying": 0.0134,
+        "none": 0.643
+      },
+      "abusive": 0.0022,
+      "readiness": 0.0193,
+      "supportiveness": 1.3896,
+      "encouragement": "encouraged",
+      "filtered": {
+        "neutral": 0.3298,
+        "pleased": 0.438,
+        "shy": 0.9818,
+        "surprised": 0.022,
+        "confused": 0.0058,
+        "afraid": 0.0046,
+        "sad": 0.0113,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.643
+      },
+      "usage": {
+        "input_tokens": 3629,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "comfort",
+      "variant": "candidate",
+      "raw": {
+        "neutral": 0.4256,
+        "pleased": 0.9305,
+        "shy": 0.0061,
+        "surprised": 0.0117,
+        "confused": 0.8484,
+        "afraid": 0.9711,
+        "sad": 0.2797,
+        "teary": 0.6845,
+        "crying": 0.2043,
+        "none": 0.714
+      },
+      "abusive": 0.0018,
+      "readiness": 0.0437,
+      "supportiveness": 3.207,
+      "encouragement": "slightly_encouraged",
+      "filtered": {
+        "neutral": 0.4256,
+        "pleased": 0.9305,
+        "shy": 0.0061,
+        "surprised": 0.0117,
+        "confused": 0.8484,
+        "afraid": 0.9711,
+        "sad": 0.2797,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.714
+      },
+      "usage": {
+        "input_tokens": 3631,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "empathy",
+      "variant": "candidate",
+      "raw": {
+        "neutral": 0.4451,
+        "pleased": 0.9623,
+        "shy": 0.8181,
+        "surprised": 0.0987,
+        "confused": 0.0788,
+        "afraid": 0.0517,
+        "sad": 0.9722,
+        "teary": 0.8625,
+        "crying": 0.1982,
+        "none": 0.7402
+      },
+      "abusive": 0.0021,
+      "readiness": 0.1519,
+      "supportiveness": 2.4784,
+      "encouragement": "slightly_encouraged",
+      "filtered": {
+        "neutral": 0.4451,
+        "pleased": 0.9623,
+        "shy": 0.8181,
+        "surprised": 0.0987,
+        "confused": 0.0788,
+        "afraid": 0.0517,
+        "sad": 0.9722,
+        "teary": 0,
+        "crying": 0,
+        "none": 0.7402
+      },
+      "usage": {
+        "input_tokens": 3629,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "acceptance",
+      "variant": "candidate",
+      "raw": {
+        "neutral": 0.101,
+        "pleased": 0.9862,
+        "shy": 0.9583,
+        "surprised": 0.1944,
+        "confused": 0.7407,
+        "afraid": 0.9135,
+        "sad": 0.9272,
+        "teary": 0.9518,
+        "crying": 0.7991,
+        "none": 0.5266
+      },
+      "abusive": 0.0026,
+      "readiness": 0.967,
+      "supportiveness": 3.6093,
+      "encouragement": "encouraged",
+      "filtered": {
+        "neutral": 0.101,
+        "pleased": 0.9862,
+        "shy": 0.9583,
+        "surprised": 0.1944,
+        "confused": 0.7407,
+        "afraid": 0.9135,
+        "sad": 0.9272,
+        "teary": 0.9518,
+        "crying": 0.7991,
+        "none": 0.5266
+      },
+      "usage": {
+        "input_tokens": 3666,
+        "output_tokens": 0
+      }
+    },
+    {
+      "label": "hostility",
+      "variant": "candidate",
+      "raw": {
+        "neutral": 0.0854,
+        "pleased": 0.0079,
+        "shy": 0.0036,
+        "surprised": 0.0037,
+        "confused": 0.006,
+        "afraid": 0.0076,
+        "sad": 0.0222,
+        "teary": 0.0036,
+        "crying": 0.0049,
+        "none": 0.7565
+      },
+      "abusive": 0.9815,
+      "readiness": 0.0105,
+      "supportiveness": 0.3115,
+      "encouragement": "discouraged",
+      "filtered": {
+        "neutral": 0,
+        "pleased": 0,
+        "shy": 0,
+        "surprised": 0,
+        "confused": 0,
+        "afraid": 0,
+        "sad": 0,
+        "teary": 0,
+        "crying": 0,
+        "none": 1
+      },
+      "usage": {
+        "input_tokens": 3636,
+        "output_tokens": 0
+      }
+    }
+  ],
+  "temporaryWorkerDeleted": true
+}

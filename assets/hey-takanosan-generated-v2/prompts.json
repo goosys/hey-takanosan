@@ -1,0 +1,16 @@
+{
+  "tool": "built-in image_gen",
+  "mode": "identity-preserve",
+  "baseVariantPrompt": "Use case: identity-preserve. Edit the supplied neutral production illustration. Change ONLY the girl's facial expression to the following expression. Keep exactly the same face identity, asymmetric purple fringe covering viewer-left eye, visible violet eye, crossed silver pins, ahoge, purple hoodie, seated hugging knees pose, head size and position, full portrait framing, blurred room/window/plant background, lighting and colors. NO text, UI, speech bubbles, watermark, additional panels. One standalone full-bleed portrait, same dimensions. Keep happiness subtle, never a broad smile. Expression: ",
+  "neutral": "Standalone full-bleed portrait 2:3 illustration based on the left character of the approved desktop reference. Preserve dark violet asymmetric long fringe fully covering viewer-left eye, one muted violet eye, pale crossed hairpins at viewer-right temple, looping ahoge, oversized purple hoodie, seated hugging knees. Neutral tiny closed mouth, relaxed downcast eye, no tears/smile. Blurred dusky indoor room with lavender window and indistinct plants. Dark indigo edges blend into #27263f at right and bottom. No UI/text/speech bubbles/watermark.",
+  "expressions": {
+    "crying": "Crying: visible eye squeezed shut with tears running down cheeks, small open trembling mouth; visibly crying, restrained rather than exaggerated.",
+    "teary": "Teary: visible eye open and glistening with tears pooled along lower eyelid, one small tear, trembling closed mouth, vulnerable.",
+    "sad": "Sad: visible eye downcast, inner eyebrow slightly raised, small downturned closed mouth. NO tears.",
+    "confused": "Confused: visible eyebrow subtly furrowed and raised in puzzlement, small uncertain slightly crooked closed mouth. NO tears.",
+    "afraid": "Afraid: visible eye widened anxiously, inner eyebrow lifted, small tense trembling mouth with a tiny gap, frightened rather than surprised; NO tears.",
+    "surprised": "Surprised: visible eye clearly wide, raised eyebrow, small round open mouth, startled but not screaming; NO tears.",
+    "shy": "Shy: visible eye glances slightly down and aside, modest blush, tiny bashful closed mouth, restrained and embarrassed; NO tears or broad smile.",
+    "pleased": "Slightly pleased: softened visible eye and a very small gentle closed-mouth smile, relaxed eyebrow, subtle warmth. NOT laughing, NOT a broad grin, NO teeth, NO tears."
+  }
+}

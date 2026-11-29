@@ -1,0 +1,5 @@
+# Example only. Do not enable live mode on localhost: SFU requires public WSS.
+# The local config intentionally has no AI binding and makes no remote AI calls.
+HEY_TAKANOSAN_SFU_APP_ID=""
+HEY_TAKANOSAN_SFU_APP_SECRET=""
+HEY_TAKANOSAN_CALLBACK_SECRET=""

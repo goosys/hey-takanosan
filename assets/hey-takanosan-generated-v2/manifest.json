@@ -1,0 +1,38 @@
+{
+  "hey-takanosan-afraid": {
+    "heroBytes": 48998,
+    "thumbnailBytes": 9118
+  },
+  "hey-takanosan-confused": {
+    "heroBytes": 47874,
+    "thumbnailBytes": 8784
+  },
+  "hey-takanosan-crying": {
+    "heroBytes": 47818,
+    "thumbnailBytes": 8752
+  },
+  "hey-takanosan-neutral": {
+    "heroBytes": 48586,
+    "thumbnailBytes": 8918
+  },
+  "hey-takanosan-pleased": {
+    "heroBytes": 46274,
+    "thumbnailBytes": 8410
+  },
+  "hey-takanosan-sad": {
+    "heroBytes": 47458,
+    "thumbnailBytes": 8550
+  },
+  "hey-takanosan-shy": {
+    "heroBytes": 47692,
+    "thumbnailBytes": 8720
+  },
+  "hey-takanosan-surprised": {
+    "heroBytes": 48646,
+    "thumbnailBytes": 9290
+  },
+  "hey-takanosan-teary": {
+    "heroBytes": 47698,
+    "thumbnailBytes": 8840
+  }
+}
