@@ -65,4 +65,4 @@ Reaction prompt calibration: ask concrete semantic functions of the utterance wi
 
 Latest user-approved unlock threshold is raw probability >=0.60, inclusive. This supersedes all previous 40% thresholds. Preserve existing unlocks, independent noul, cursor argmax and peak history.
 
-Public repository: keep credentials, live deployment configs, raw conversation/operational notes, generated build state and image masters excluded. Use wrangler.staging.example.jsonc with the owner’s own account/origin. Never force-add ignored files without explicit review. See docs/public-repository.md.
+Public repository: keep credentials, live deployment configs, raw conversation/operational notes, generated build state and image masters excluded. Use cloudflare.config.ts with cf CLI and the official Vite plugin; do not reintroduce Wrangler. Keep one Worker named hey-takanosan for production and Worker Previews; do not create a separate staging Worker. Use the owner’s own account/origins and target-specific secrets. Never force-add ignored files without explicit review. See docs/public-repository.md.

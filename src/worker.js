@@ -6,7 +6,7 @@ export default {
   async fetch(request,env) {
     const path=new URL(request.url).pathname;
     const callback=/^\/api\/audio\/[^/]+$/.test(path);
-    const publicMode=env.HEY_TAKANOSAN_STAGING_AUTH==='public';
+    const publicMode=env.HEY_TAKANOSAN_AUTH_MODE==='public';
     let auth;
     if(publicMode && !callback){try{auth=await browserIdentity(request,env,request.method==='GET'&&(!path.startsWith('/api/')||path==='/api/health'));}catch{return json({code:'session_cookie_required'},401);}}
     const response=await handle(request,env);

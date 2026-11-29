@@ -1,5 +1,6 @@
 # Dependencies and generated tooling state
 node_modules/
+# Keep old local runtime/log data excluded if restored
 .wrangler/
 .cloudflare/
 .cf/
@@ -7,11 +8,11 @@ node_modules/
 .npm/
 .pnpm-store/
 .vitest/
-/src/worker-configuration.d.ts
 
 # Local environment and credentials (only empty examples may be committed)
 .env*
-!.env.example
+!.env.production.example
+!.env.preview.example
 .dev.vars*
 !.dev.vars.example
 .credentials*
@@ -24,9 +25,13 @@ credentials.json
 *.jks
 *.keystore
 
-# Deployment-specific configuration; use the sanitized example instead
-/wrangler.staging.jsonc
-/wrangler.production.jsonc
+# Legacy Wrangler configs may contain deployment identifiers; never publish them
+/wrangler*.json
+/wrangler*.jsonc
+/wrangler*.toml
+/wrangler.config.ts
+# Old generated binding types (current types live under .cloudflare/)
+/src/worker-configuration.d.ts
 
 # Scratch work, recordings, build/test output and distributable archives
 /work/
@@ -60,6 +65,7 @@ credentials.json
 /docs/*
 !/docs/specification.md
 !/docs/architecture.md
+!/docs/environments.md
 !/docs/collection-rules.md
 !/docs/criteria-concept.md
 !/docs/noul-criteria.md

@@ -9,7 +9,7 @@ import { classifyAudio } from '../../src/clef.js';
 vi.mock('../../src/transcription.js',async(importOriginal)=>({...await importOriginal(),transcribeAudio:vi.fn(async()=> '今日は大変だったね。でも大丈夫。応援しているよ。')}));
 import {transcribeAudio} from '../../src/transcription.js';
 afterEach(()=>{vi.clearAllMocks();vi.restoreAllMocks();});
-const settings={HEY_TAKANOSAN_SFU_APP_ID:'test-only-app',HEY_TAKANOSAN_SFU_APP_SECRET:'test-only-secret',HEY_TAKANOSAN_CALLBACK_SECRET:'test-only-signing-key-with-at-least-32-chars',HEY_TAKANOSAN_PUBLIC_ORIGIN:'https://hey-takanosan.example',HEY_TAKANOSAN_STAGING_AUTH:'public',HEY_TAKANOSAN_LIVE_ENABLED:'true',AI:{testOnly:true}};
+const settings={HEY_TAKANOSAN_SFU_APP_ID:'test-only-app',HEY_TAKANOSAN_SFU_APP_SECRET:'test-only-secret',HEY_TAKANOSAN_CALLBACK_SECRET:'test-only-signing-key-with-at-least-32-chars',HEY_TAKANOSAN_PUBLIC_ORIGIN:'https://hey-takanosan.example',HEY_TAKANOSAN_AUTH_MODE:'public',HEY_TAKANOSAN_LIVE_ENABLED:'true',AI:{testOnly:true}};
 function upstreamMock(jwk) {
   return vi.spyOn(globalThis,'fetch').mockImplementation(async(input,init)=>{
     const url=new URL(typeof input==='string'?input:input.url);

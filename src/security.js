@@ -3,7 +3,7 @@ const cookieName = '__Host-hey-takanosan-session';
 const visitorId=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 export async function browserIdentity(request,env,mayCreate=false,now=Date.now()) {
   const secret=env.HEY_TAKANOSAN_CALLBACK_SECRET;
-  if(env.HEY_TAKANOSAN_STAGING_AUTH!=='public'||new URL(request.url).protocol!=='https:')throw Error('invalid_session');
+  if(env.HEY_TAKANOSAN_AUTH_MODE!=='public'||new URL(request.url).protocol!=='https:')throw Error('invalid_session');
   const token=request.headers.get('Cookie')?.split(';').map(x=>x.trim()).find(x=>x.startsWith(cookieName+'='))?.slice(cookieName.length+1);
   if(token){const [id,time,signature,...extra]=token.split('.');const expires=Number(time);
     if(!extra.length&&visitorId.test(id)&&/^\d{13}$/.test(time)&&expires>now&&expires<=now+14400000&&/^[a-f0-9]{64}$/.test(signature||'')){
@@ -44,6 +44,6 @@ export function liveReady(env) {
     const origin = new URL(env.HEY_TAKANOSAN_PUBLIC_ORIGIN);
     return origin.protocol === 'https:' && !['localhost','127.0.0.1','[::1]'].includes(origin.hostname) && origin.origin === env.HEY_TAKANOSAN_PUBLIC_ORIGIN &&
       !!env.HEY_TAKANOSAN_SFU_APP_ID && !!env.HEY_TAKANOSAN_SFU_APP_SECRET && !!env.AI &&
-      env.HEY_TAKANOSAN_CALLBACK_SECRET?.length >= 32 && env.HEY_TAKANOSAN_STAGING_AUTH === 'public';
+      env.HEY_TAKANOSAN_CALLBACK_SECRET?.length >= 32 && env.HEY_TAKANOSAN_AUTH_MODE === 'public';
   } catch { return false; }
 }

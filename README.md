@@ -6,7 +6,7 @@
 
 ## ローカルで起動
 
-Node.js 22以降が必要です。
+Node.js 22.18以降が必要です。
 
 ```sh
 npm ci
@@ -44,4 +44,16 @@ Cloudflare Workers / Static Assets、Realtime SFU・WebSocket Adapter、Workers 
 - [実モデルでのプロンプト比較](docs/prompt-calibration.md)
 - [画像素材と軽量化](docs/artwork.md)
 
-ステージング設定は `wrangler.staging.example.jsonc` をコピーして自分の環境に合わせて設定します。実環境の設定や秘密値はGit対象外です。
+## Cloudflare構成
+
+cf CLIと公式Vite plugin 2を使用します。Wranglerは使いません。Worker名は常に `hey-takanosan`。productionとWorker Previewsを使い、staging専用Workerは作りません。
+
+```sh
+npm run build:check    # production設定をローカルビルド（アップロードなし）
+npm run build:preview  # preview設定をローカルビルド（アップロードなし）
+npm run types         # 開発用binding型生成
+```
+
+productionは `.env.production.example` → `.env.production.local`、previewは `.env.preview.example` → `.env.preview.local` をコピーして設定します。初期値はlive=false。liveを有効にする場合は各公開先の正確なHTTPS Originと専用secretが必要です。認証・秘密値を含むファイルはGit対象外です。
+
+公開操作とpreview固有URLの設定は[production／previewの運用](docs/environments.md)を参照してください。外部への作成・デプロイは対象アカウント、権限、公開範囲、予算を確認してから行います。

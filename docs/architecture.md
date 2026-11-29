@@ -19,7 +19,7 @@ flowchart LR
 
 Workerは匿名署名Cookieで所有者を分離し、origin照合後にPOST /api/sessionsと各セッションのpublish/start/events/endへ接続する。Adapter callbackはセッションに結び付いたHMAC署名で検証する。現在作成するcallback署名には利用時間の失効を設けず、終了済みセッションはDO側で拒否する。旧短命署名の検証互換は残る。
 
-liveReadyはliveフラグに加え、公開HTTPS origin、専用秘密値、SFU設定、AI binding、publicモードを検証する。wrangler.local.jsoncではlive=false・remote AIなしのためhealth以外のAPIは503であり、マイク波形と明示した動作見本を利用できる。ステージング用の公開サンプルもlive=false。実環境の設定はGit対象外。
+liveReadyはliveフラグに加え、公開HTTPS origin、専用秘密値、SFU設定、AI binding、publicモードを検証する。cloudflare.config.tsのdevelopmentではlive=false・AI bindingなしのためhealth以外のAPIは503であり、マイク波形と明示した動作見本を利用できる。cf CLIとViteを使い、同じhey-takanosan WorkerのproductionとWorker Previewsを切り替える。別のstaging Workerは作らない。初期の公開用設定もlive=false。詳細は[environments.md](environments.md)。実環境の設定値はGit対象外。
 
 ## 判定と保存
 

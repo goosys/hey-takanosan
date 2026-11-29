@@ -2,7 +2,7 @@
 
 キャラのアシメ・隠れた片目・クロスヘアピン・紫のパーカー・膝を抱えた姿勢を維持し、ぼかした室内背景を含む9表情の立ち絵をbuilt-in image_genで生成。無表情を基準として表情のみ変更した。
 
-- 元の承認済みPNG2枚はassets/archive/hey-takanosan-original-v1へ非破壊で保管。public/imagesに残る参考PNGコピーもGit対象外で通常表示から参照しない。Gitからの通常起動は軽量WebPのみで足りる。
+- 元の承認済みPNG2枚はassets/archive/hey-takanosan-original-v1へ非破壊で保管。public/imagesの参考PNGコピーはアーカイブとのハッシュ一致確認後に削除し、公開対象へ含めない。Gitからの通常起動は軽量WebPのみで足りる。
 - 新規生成の原寸PNG9枚はassets/hey-takanosan-generated-v2に保存。上書きしない。prompts.jsonに生成指示を記録。
 - 配信用立ち絵は768×1152 WebP、46,274〜48,998 bytes。目安上限200KB。
 - コレクション用は同じ原寸画像から顔領域600×440を切り出して360×264 WebP、8,410〜9,290 bytes。目安上限30KB。縦横比を変形せずobject-fitで切り抜く。

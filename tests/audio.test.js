@@ -37,7 +37,7 @@ test('live endpoints cannot open from a flag alone or insecure callback configur
 });
 
 test('anonymous cookies require no password and keep visitors isolated',async()=>{
- const env={HEY_TAKANOSAN_STAGING_AUTH:'public',HEY_TAKANOSAN_CALLBACK_SECRET:'test-only-signing-key-more-than-32-characters',HEY_TAKANOSAN_PUBLIC_ORIGIN:'https://hey-takanosan.example'};
+ const env={HEY_TAKANOSAN_AUTH_MODE:'public',HEY_TAKANOSAN_CALLBACK_SECRET:'test-only-signing-key-more-than-32-characters',HEY_TAKANOSAN_PUBLIC_ORIGIN:'https://hey-takanosan.example'};
  const now=Date.now(),url=env.HEY_TAKANOSAN_PUBLIC_ORIGIN+'/';
  const first=await browserIdentity(new Request(url),env,true,now),second=await browserIdentity(new Request(url),env,true,now);
  assert.notEqual(first.owner,second.owner);assert.match(first.cookie,/Secure; HttpOnly; SameSite=Strict/);
