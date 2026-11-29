@@ -25,7 +25,7 @@ test('criteria use only finite validated model probabilities, never inferred or 
  assert.equal(criteriaValues({at:1000,probabilities:{...probabilities,none:1}}),null);
  const state=initialMood(0),assessment={at:1000,probabilities};
  const next=receiveMoodState(state,{expression:'neutral',lastInputAt:0,at:1000,revision:1000,hasInput:false,assessment},true);
- assert.deepEqual(next.unlocked,['neutral','pleased']);assert.equal(next.assessment,assessment);
+ assert.deepEqual(next.unlocked,['neutral']);assert.equal(next.assessment,assessment);assert.equal(next.expression,'pleased');
 });
 
 test('probability readouts round to five percent while raw values stay intact',async()=>{
@@ -74,7 +74,7 @@ test('collection reset persists neutral-only progress and prevents legacy progre
 test('inclusive sixty-percent unlock is separate from cursor and decays in five-point steps',async()=>{
  const {criteriaValues,displayedExpression}=await import('../public/collection.js');
  const make=value=>({at:1000,probabilities:{neutral:1-value,pleased:value,shy:0,surprised:0,confused:0,afraid:0,sad:0,teary:0,crying:0,none:0}});
- const receive=assessment=>receiveMoodState(initialMood(0),{expression:'neutral',at:1000,lastInputAt:0,revision:1000,hasInput:false,assessment},true);
+ const receive=assessment=>receiveMoodState(initialMood(0),{expression:'neutral',at:1000,lastInputAt:1000,revision:1000,hasInput:true,assessment},true);
  assert.deepEqual(receive(make(.59999)).unlocked,['neutral']);assert.equal(receive(make(.6)).expression,'pleased');
  assert.deepEqual(receive(make(.6)).unlocked,['neutral','pleased']);
  const decayed={...make(.6),decayPoints:10};assert.equal(criteriaValues(decayed).pleased,.5);
@@ -100,4 +100,12 @@ test('peak marker positions use CSP-compatible classes for every displayed perce
  assert.ok(app.includes('criteria-peak-${criteriaDisplayPercent(peaks[id])}'));
  assert.ok(!app.includes('style="left:'));
  for(let n=0;n<=100;n+=5)assert.ok(css.includes(`.criteria-peak-${n}{left:${n}%}`));
+});
+
+test('high reference probabilities select the portrait but require live input to unlock',()=>{
+ const assessment={mode:'independent-noul',at:1000,probabilities:{neutral:.1,pleased:.95,shy:.85,surprised:0,confused:0,afraid:0,sad:0,teary:0,crying:0,none:.8}};
+ const state=initialMood(0),data={expression:'neutral',lastInputAt:0,at:1000,revision:1000,hasInput:false,assessment};
+ for(const hasInput of [false,undefined]){const next=receiveMoodState(state,{...data,hasInput},true);assert.equal(next.expression,'pleased');assert.equal(next.assessment,assessment);assert.deepEqual(next.unlocked,['neutral']);}
+ assert.equal(receiveMoodState(state,{...data,hasInput:true},false),state);
+ assert.deepEqual(receiveMoodState(state,{...data,hasInput:true,lastInputAt:1000},true).unlocked,['neutral','shy','pleased']);
 });

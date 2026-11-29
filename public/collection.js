@@ -4,7 +4,7 @@ export function receiveMoodState(state,data,active) {
  const assessment=data.assessment===null?undefined:criteriaValues(data.assessment)?data.assessment:state.assessment;
  const expression=displayedExpression(assessment,data.hasInput===true?data.expression:state.expression);
  return {...state,previewing:false,expression,lastInputAt:data.lastInputAt,updatedAt:data.at,assessment,
-  unlocked:criteriaValues(data.assessment)?sanitizeCollection([...state.unlocked,...expressions.filter(([id])=>data.assessment.probabilities[id]>=.6).map(([id])=>id)]):state.unlocked};
+  unlocked:data.hasInput===true&&criteriaValues(data.assessment)?sanitizeCollection([...state.unlocked,...expressions.filter(([id])=>data.assessment.probabilities[id]>=.6).map(([id])=>id)]):state.unlocked};
 }
 // Earlier clients could unlock these three from idle timers, so their old provenance is unknown.
 // The old localStorage entry is retained for recovery; other collected expressions carry forward.
