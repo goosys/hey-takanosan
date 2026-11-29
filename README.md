@@ -1,5 +1,7 @@
 # Takanoさんを励ましたい
 
+[![Takanoさんを励ましたいのPC画面](docs/hey-takanosan-desktop.webp)](https://hey-takanosan.goosysapp.net)
+
 「Takanoさんを励ましたい」。声で励ますと表情が変わり、見せてくれた表情が残るアプリです。
 
 酷い言葉で傷つけて表情を集めるアプリではありません。酷い言葉は判定対象外とし、励ましが重なると安心とうれしさで感極まって泣いてしまう、というコンセプトです。
