@@ -5,6 +5,8 @@ export default defineConfig(({ mode, isPreview }) => {
   const target = isPreview || mode === 'preview' ? 'preview' : mode === 'production' ? 'production' : 'development';
   const values = loadEnv(target, process.cwd(), 'HEY_TAKANOSAN_');
   const origin = values.HEY_TAKANOSAN_PUBLIC_ORIGIN || '';
+  const customDomain = target === 'production' ? values.HEY_TAKANOSAN_CUSTOM_DOMAIN || '' : '';
+  if (customDomain && origin !== `https://${customDomain}`) throw new Error('Production custom domain must match HEY_TAKANOSAN_PUBLIC_ORIGIN');
   const live = target !== 'development' && values.HEY_TAKANOSAN_LIVE_ENABLED === 'true';
   if (live && (!origin.startsWith('https://') || new URL(origin).origin !== origin)) {
     throw new Error('Live mode requires an exact HTTPS HEY_TAKANOSAN_PUBLIC_ORIGIN for this target');
@@ -15,6 +17,7 @@ export default defineConfig(({ mode, isPreview }) => {
       name: 'hey-takanosan',
       entrypoint: './src/worker.js',
       compatibilityDate: '2026-11-29',
+      domains: customDomain ? [{ hostname: customDomain, production: true, previews: false }] : [],
       workersDev: true,
       previewUrls: true,
       // Audio/transcript/token logging remains disabled by project policy.

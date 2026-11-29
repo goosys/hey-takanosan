@@ -19,7 +19,7 @@ cf CLI 1.0.0-rc.6、Cloudflare Vite plugin 2.0.0-rc.7を固定し、Wranglerを�
 
 .env.production.exampleを.env.production.localへ、.env.preview.exampleを.env.preview.localへコピーする。両方とも初期はlive=false。live=falseではページと動作見本を確認でき、APIは閉じる。
 
-live=trueにするには、各ファイルのHEY_TAKANOSAN_PUBLIC_ORIGINへその公開先の正確なHTTPS Origin（末尾スラッシュなし）を設定する。productionのOriginをpreviewへ流用しない。modeまたはisPreviewにより読み込む設定を選び、Worker名は変えない。通常のcf deploy --mode previewは本番を置き換えるため使わない。
+live=trueにするには、各ファイルのHEY_TAKANOSAN_PUBLIC_ORIGINへその公開先の正確なHTTPS Origin（末尾スラッシュなし）を設定する。productionのOriginをpreviewへ流用しない。カスタムドメインを使う場合はproduction設定にHEY_TAKANOSAN_CUSTOM_DOMAINをホスト名だけで指定し、PUBLIC_ORIGINと一致させる。custom domainのproductionルートだけを設定し、previewには割り当てない。modeまたはisPreviewにより読み込む設定を選び、Worker名は変えない。通常のcf deploy --mode previewは本番を置き換えるため使わない。
 
 HEY_TAKANOSAN_AUTH_MODE=publicはlive時に設定し、匿名署名Cookieで所有者を分離する。旧HEY_TAKANOSAN_STAGING_AUTHは廃止。ログイン・パスワードは不要。
 
