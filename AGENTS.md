@@ -5,7 +5,7 @@
 Takanoさんへの酷い言葉で表情を集めるアプリでは絶対にない。酷い言葉はすべてnoneに振り分け、表示・過去最大・解除に利用しない。Takanoさんへの励ましが届けば届くほど、うれしさと安心で感極まって勝手に泣いてしまう。sad/afraid/teary/cryingを攻撃への反応に定義してはならない。優しさへの戸惑い・照れ・驚き・不安・緩む寂しさ・感涙として扱う。悪意を収集解除や最大値表示へ渡さない。このルールは古い仕様・元プロンプト・参考記事より優先する。
 
 
-Project-specific names must retain hey-takanosan. Only use hey_takanosan / HeyTakanosan for identifier restrictions. Never abbreviate the codename. Generic src/public/audio directories stay generic.
+Project-specific names must retain hey-takanosan. Only use hey_takanosan / HeyTakanosan for identifier restrictions. Never abbreviate the codename. Generic src/public/audio directories stay generic. Environment variables and binding names have no project-name prefix (PUBLIC_ORIGIN, LIVE_ENABLED, AUDIO_SESSION, SFU_APP_SECRET, etc.); Worker/class/storage names retain hey-takanosan/HeyTakanosan.
 
 Implement normal edition, then shared edition, then monitoring. Preserve docs/specification.md. No game scores, public transcript UI, rewards or DNS features. Use ASR context internally only; never broadcast transcript/decision diagnostics, log them to the browser console, persist transcripts or send them to Workers logs. Never infer encouragement from microphone volume. Simulation must be visibly labeled.
 

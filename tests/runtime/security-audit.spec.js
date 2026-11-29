@@ -4,7 +4,7 @@ import {runInDurableObject,runDurableObjectAlarm} from 'cloudflare:test';
 import {it,expect,vi,afterEach} from 'vitest';
 import {TRACK} from '../../src/realtime.js';
 afterEach(()=>vi.restoreAllMocks());
-const stub=()=>env.HEY_TAKANOSAN_AUDIO_SESSION.getByName(`hey-takanosan-audit-${crypto.randomUUID()}`);
+const stub=()=>env.AUDIO_SESSION.getByName(`hey-takanosan-audit-${crypto.randomUUID()}`);
 const request=(path,body)=>new Request(`https://session/${path}`,{method:'POST',headers:{'X-Hey-Takanosan-Owner':'owner','Content-Type':'application/json'},body:JSON.stringify(body??{})});
 it('rejects concurrent publish before body reading and allocates only one upstream session',async()=>{
  let allocations=0;

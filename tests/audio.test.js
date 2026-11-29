@@ -22,7 +22,7 @@ test('callback tokens are bound to id, purpose, expiration and key',async()=>{
  assert.equal(await validCallback(key,'session-a',token,now-150001),false);
 });
 test('partial adapter closure retains failed and unreported ids for retry',async()=>{
- const api=new Realtime({HEY_TAKANOSAN_SFU_APP_ID:'test-app',HEY_TAKANOSAN_SFU_APP_SECRET:'test-secret'},async()=>Response.json({tracks:[{adapterId:'ok'},{adapterId:'failed',errorCode:'timeout'}]}));
+ const api=new Realtime({SFU_APP_ID:'test-app',SFU_APP_SECRET:'test-secret'},async()=>Response.json({tracks:[{adapterId:'ok'},{adapterId:'failed',errorCode:'timeout'}]}));
  assert.deepEqual(await api.closeAdapters(['ok','failed','missing']),['failed','missing']);
 });
 test('invalid/NaN/extra probabilities and uncertain responses never become reactions',()=>{
@@ -32,26 +32,26 @@ test('invalid/NaN/extra probabilities and uncertain responses never become react
  probabilities.sad=NaN;assert.equal(readDecision(result),null);
 });
 test('live endpoints cannot open from a flag alone or insecure callback configuration',()=>{
- assert.equal(liveReady({HEY_TAKANOSAN_LIVE_ENABLED:'true'}),false);
- assert.equal(liveReady({HEY_TAKANOSAN_LIVE_ENABLED:'false'}),false);
+ assert.equal(liveReady({LIVE_ENABLED:'true'}),false);
+ assert.equal(liveReady({LIVE_ENABLED:'false'}),false);
 });
 
 test('anonymous cookies require no password and keep visitors isolated',async()=>{
- const env={HEY_TAKANOSAN_AUTH_MODE:'public',HEY_TAKANOSAN_CALLBACK_SECRET:'test-only-signing-key-more-than-32-characters',HEY_TAKANOSAN_PUBLIC_ORIGIN:'https://hey-takanosan.example'};
- const now=Date.now(),url=env.HEY_TAKANOSAN_PUBLIC_ORIGIN+'/';
+ const env={AUTH_MODE:'public',CALLBACK_SECRET:'test-only-signing-key-more-than-32-characters',PUBLIC_ORIGIN:'https://hey-takanosan.example'};
+ const now=Date.now(),url=env.PUBLIC_ORIGIN+'/';
  const first=await browserIdentity(new Request(url),env,true,now),second=await browserIdentity(new Request(url),env,true,now);
  assert.notEqual(first.owner,second.owner);assert.match(first.cookie,/Secure; HttpOnly; SameSite=Strict/);
  const request=new Request(url,{headers:{Cookie:first.cookie.split(';')[0]}});
  assert.equal((await browserIdentity(request,env,false,now+1000)).owner,first.owner);
  await assert.rejects(browserIdentity(request,env,false,now+14400001));
- await assert.rejects(browserIdentity(request,{...env,HEY_TAKANOSAN_PUBLIC_ORIGIN:'https://another.example'},false,now));
+ await assert.rejects(browserIdentity(request,{...env,PUBLIC_ORIGIN:'https://another.example'},false,now));
  await assert.rejects(browserIdentity(new Request(url),env,false,now));
  await assert.rejects(browserIdentity(new Request(url,{headers:{Cookie:first.cookie.split(';')[0]+'x'}}),env,false,now));
 });
 
 test('SFU transport is invoked as a standalone fetch function',async()=>{
  const transport=async function(){assert.equal(this,undefined);return Response.json({sessionId:'test-session'});};
- const api=new Realtime({HEY_TAKANOSAN_SFU_APP_ID:'test-app',HEY_TAKANOSAN_SFU_APP_SECRET:'test-secret'},transport);
+ const api=new Realtime({SFU_APP_ID:'test-app',SFU_APP_SECRET:'test-secret'},transport);
  assert.equal(await api.createSession(),'test-session');
 });
 

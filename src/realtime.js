@@ -13,8 +13,8 @@ export class Realtime {
   constructor(env, transport = fetch) { this.env = env; this.transport = transport; }
   async call(path, body, method = 'POST') {
     const transport=this.transport;
-    const response = await transport(`https://rtc.live.cloudflare.com/v1/apps/${encodeURIComponent(this.env.HEY_TAKANOSAN_SFU_APP_ID)}${path}`, {
-      method, headers:{Authorization:`Bearer ${this.env.HEY_TAKANOSAN_SFU_APP_SECRET}`,'Content-Type':'application/json'},
+    const response = await transport(`https://rtc.live.cloudflare.com/v1/apps/${encodeURIComponent(this.env.SFU_APP_ID)}${path}`, {
+      method, headers:{Authorization:`Bearer ${this.env.SFU_APP_SECRET}`,'Content-Type':'application/json'},
       ...(body === undefined ? {} : {body:JSON.stringify(body)}), signal:AbortSignal.timeout(10000)
     });
     // Bounded upstream responses; never log or return endpoint credentials to clients.

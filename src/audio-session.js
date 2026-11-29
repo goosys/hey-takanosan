@@ -75,8 +75,8 @@ export class HeyTakanosanAudioSession extends DurableObject {
       if(!r.published || this.operation || r.adapters.length)return json({code:'invalid_session_state'},409);
       this.operation=true;
       try {
-        const token=await callbackSessionToken(this.env.HEY_TAKANOSAN_CALLBACK_SECRET,r.id);
-        const endpoint=`${this.env.HEY_TAKANOSAN_PUBLIC_ORIGIN.replace('https:','wss:')}/api/audio/${r.id}?token=${token}`;
+        const token=await callbackSessionToken(this.env.CALLBACK_SECRET,r.id);
+        const endpoint=`${this.env.PUBLIC_ORIGIN.replace('https:','wss:')}/api/audio/${r.id}?token=${token}`;
         if(r.ended)throw new Error('session_ended');
         const result=await new Realtime(this.env).createAdapter(r.sfuSessionId,endpoint);
         r.adapters=result.created; await this.save();
