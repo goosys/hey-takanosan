@@ -25,7 +25,7 @@ test('criteria use only finite validated model probabilities, never inferred or 
  assert.equal(criteriaValues({at:1000,probabilities:{...probabilities,none:1}}),null);
  const state=initialMood(0),assessment={at:1000,probabilities};
  const next=receiveMoodState(state,{expression:'neutral',lastInputAt:0,at:1000,revision:1000,hasInput:false,assessment},true);
- assert.deepEqual(next.unlocked,['neutral']);assert.equal(next.assessment,assessment);assert.equal(next.expression,'pleased');
+ assert.deepEqual(next.unlocked,['neutral','pleased']);assert.equal(next.assessment,assessment);assert.equal(next.expression,'pleased');
 });
 
 test('probability readouts round to five percent while raw values stay intact',async()=>{
@@ -102,10 +102,22 @@ test('peak marker positions use CSP-compatible classes for every displayed perce
  for(let n=0;n<=100;n+=5)assert.ok(css.includes(`.criteria-peak-${n}{left:${n}%}`));
 });
 
-test('high reference probabilities select the portrait but require live input to unlock',()=>{
- const assessment={mode:'independent-noul',at:1000,probabilities:{neutral:.1,pleased:.95,shy:.85,surprised:0,confused:0,afraid:0,sad:0,teary:0,crying:0,none:.8}};
+test('fresh high model values unlock during capture without a separate voice-confidence veto',()=>{
+ const assessment={mode:'independent-noul',at:1000,voiceDetected:false,applied:false,probabilities:{neutral:.1,pleased:.8,shy:.65,surprised:0,confused:0,afraid:0,sad:0,teary:0,crying:0,none:.9}};
  const state=initialMood(0),data={expression:'neutral',lastInputAt:0,at:1000,revision:1000,hasInput:false,assessment};
- for(const hasInput of [false,undefined]){const next=receiveMoodState(state,{...data,hasInput},true);assert.equal(next.expression,'pleased');assert.equal(next.assessment,assessment);assert.deepEqual(next.unlocked,['neutral']);}
- assert.equal(receiveMoodState(state,{...data,hasInput:true},false),state);
- assert.deepEqual(receiveMoodState(state,{...data,hasInput:true,lastInputAt:1000},true).unlocked,['neutral','shy','pleased']);
+ for(const hasInput of [false,undefined,true]){
+  const next=receiveMoodState(state,{...data,hasInput},true);
+  assert.equal(next.expression,'pleased');assert.equal(next.assessment,assessment);
+  assert.deepEqual(next.unlocked,['neutral','shy','pleased']);
+ }
+ assert.equal(receiveMoodState(state,data,false),state);
+});
+test('idle snapshots cannot re-evaluate collected probabilities or unlock from altered stale values',()=>{
+ const probabilities={neutral:.1,pleased:.59,shy:0,surprised:0,confused:0,afraid:0,sad:0,teary:0,crying:0,none:.31};
+ const data={expression:'neutral',lastInputAt:0,at:1000,revision:1000,hasInput:false,assessment:{at:1000,probabilities}};
+ const state=receiveMoodState(initialMood(0),data,true);
+ assert.deepEqual(state.unlocked,['neutral']);
+ const high={...probabilities,pleased:.8,none:.1};
+ for(const at of [999,1000])assert.deepEqual(receiveMoodState(state,{...data,assessment:{at,probabilities:high}},true).unlocked,['neutral']);
+ assert.deepEqual(receiveMoodState(state,{...data,assessment:{at:1001,probabilities:high}},true).unlocked,['neutral','pleased']);
 });
