@@ -37,13 +37,7 @@ export async function connectAudioSession(stream, {onState, onError, signal} = {
     const codecs=RTCRtpSender.getCapabilities?.('audio')?.codecs.filter(c=>c.mimeType.toLowerCase()==='audio/opus');
     if(codecs?.length)transceiver.setCodecPreferences(codecs);
     await peer.setLocalDescription(await peer.createOffer());
-    await new Promise((resolve,reject)=>{
-      if(peer.iceGatheringState==='complete')return resolve();
-      const done=()=>{clearTimeout(timer);peer.removeEventListener('icegatheringstatechange',changed);};
-      const changed=()=>{if(peer.iceGatheringState==='complete'){done();resolve();}};
-      const timer=setTimeout(()=>{done();reject(new Error('ice_gathering_timeout'));},10000);
-      peer.addEventListener('icegatheringstatechange',changed);
-    });
+    await waitForIceGathering(peer,{signal});
     stage='publish';
     const result=await request(`/api/sessions/${id}/publish`,{sessionDescription:{type:peer.localDescription.type,sdp:peer.localDescription.sdp},mid:transceiver.mid});
     if(stopped)throw new Error('aborted');await peer.setRemoteDescription(result.sessionDescription);
@@ -60,4 +54,29 @@ export async function connectAudioSession(stream, {onState, onError, signal} = {
     established=true;
     return {stop:async()=>{signal?.removeEventListener('abort',aborted);await stop();}};
   } catch(error) { error.stage=stage; signal?.removeEventListener('abort',aborted);await stop();throw error; }
+}
+
+// Some browsers keep gathering after already finding a usable network candidate.
+// Bound setup time without discarding those candidates; SDP stays in memory only.
+export function waitForIceGathering(peer,{signal,timeoutMs=10000}={}) {
+  if(signal?.aborted)return Promise.reject(new Error('aborted'));
+  if(peer.iceGatheringState==='complete')return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    let timer;
+    const done=error=>{
+      clearTimeout(timer);
+      peer.removeEventListener('icegatheringstatechange',changed);
+      signal?.removeEventListener('abort',aborted);
+      error?reject(error):resolve();
+    };
+    const changed=()=>{if(peer.iceGatheringState==='complete')done();};
+    const aborted=()=>done(new Error('aborted'));
+    peer.addEventListener('icegatheringstatechange',changed);
+    signal?.addEventListener('abort',aborted,{once:true});
+    timer=setTimeout(()=>{
+      const hasCandidate=peer.localDescription?.sdp?.split(/\r?\n/).some(line=>line.startsWith('a=candidate:'))===true;
+      done(hasCandidate?undefined:new Error('ice_gathering_timeout'));
+    },timeoutMs);
+    changed();
+  });
 }

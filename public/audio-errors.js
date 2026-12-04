@@ -14,6 +14,11 @@ export function audioFailureMessage(error,phase='connection') {
   if(error?.code==='sfu_publish_failed')return '音声サーバーへの接続に失敗しました。';
   if(error?.code==='sfu_adapter_failed')return '音声の転送を開始できませんでした。';
   if(error?.stage==='events')return '音声の接続を確立できませんでした。';
-  if(error?.stage==='peer')return '音声通信を確立できませんでした。ネットワーク接続をご確認ください。';
+  if(error?.stage==='peer') {
+    // Fixed connection codes only: never expose browser error text or media data.
+    const codes={ice_gathering_timeout:'ICE_TIMEOUT',peer_timeout:'RTC_TIMEOUT',peer_failed:'RTC_FAILED'};
+    const code=Object.hasOwn(codes,error?.message)?codes[error.message]:'RTC_SETUP';
+    return `音声通信を確立できませんでした［${code}］。ネットワーク接続をご確認ください。`;
+  }
   return '音声接続に失敗しました。時間をおいてお試しください。';
 }
