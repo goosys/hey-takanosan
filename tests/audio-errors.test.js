@@ -8,3 +8,11 @@ test('microphone, quota and upstream failures have distinct safe messages',()=>{
  assert.match(audioFailureMessage({code:'sfu_adapter_failed'}),/転送/);
  assert.doesNotMatch(audioFailureMessage({message:'secret-sdp-token'}),/secret-sdp-token|マイクを使えません/);
 });
+
+test('WebRTC failures expose only fixed diagnostic codes, never raw browser errors',()=>{
+ for(const [message,code] of [['ice_gathering_timeout','ICE_TIMEOUT'],['peer_timeout','RTC_TIMEOUT'],['peer_failed','RTC_FAILED'],['secret-sdp-token','RTC_SETUP'],['toString','RTC_SETUP']]){
+  const text=audioFailureMessage({stage:'peer',message});
+  assert.ok(text.includes(`［${code}］`));assert.ok(!text.includes(message));
+ }
+ assert.match(audioFailureMessage({stage:'peer',name:'NotSupportedError'}),/RTC_SETUP/);
+});
