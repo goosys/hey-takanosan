@@ -20,8 +20,15 @@ export default defineConfig(({ mode, isPreview }) => {
       domains: customDomain ? [{ hostname: customDomain, production: true, previews: false }] : [],
       workersDev: true,
       previewUrls: true,
-      // Audio/transcript/token logging remains disabled by project policy.
-      observability: { enabled: false },
+      // Platform metadata only; strip callback query tokens from logs and traces.
+      // Never add audio, SDP, transcripts or credentials to custom logs/spans.
+      observability: {
+        enabled: true,
+        redactQueryString: true,
+        issues: { enabled: true },
+        logs: { enabled: true, invocationLogs: true, headSamplingRate: 1 },
+        traces: { enabled: true, headSamplingRate: 0.1 },
+      },
       assets: { runWorkerFirst: true },
       env: {
         ASSETS: bindings.assets(),
